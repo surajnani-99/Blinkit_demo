@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blinkit-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: blinkit
+  template:
+    metadata:
+      labels:
+        app: blinkit
+    spec:
+      containers:
+        - name: blinkit-container
+          image: <your-acr-name>.azurecr.io/blinkit-app:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blinkit-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: blinkit
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
